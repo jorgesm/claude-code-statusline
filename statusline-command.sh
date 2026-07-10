@@ -8,6 +8,7 @@ session_resets=$(echo "$input" | jq -r '.rate_limits.five_hour.resets_at // empt
 weekly_pct=$(echo "$input"     | jq -r '.rate_limits.seven_day.used_percentage // empty')
 weekly_resets=$(echo "$input"  | jq -r '.rate_limits.seven_day.resets_at // empty')
 total_ms=$(echo "$input"     | jq -r '.cost.total_duration_ms // empty')
+cwd=$(echo "$input"          | jq -r '.workspace.current_dir // .cwd // empty')
 
 # Colors
 reset="\033[0m"
@@ -69,6 +70,17 @@ reset_at() {
 }
 
 sep() { printf "  ${dim}|${reset}  "; }
+
+# Git branch (per working directory / worktree)
+if [ -n "$cwd" ]; then
+  branch=$(git -C "$cwd" rev-parse --abbrev-ref HEAD 2>/dev/null)
+  if [ -n "$branch" ]; then
+    dirty=""
+    [ -n "$(git -C "$cwd" status --porcelain 2>/dev/null)" ] && dirty="${yellow}*${reset}"
+    printf "${green}⎇ ${branch}${reset}${dirty}"
+    sep
+  fi
+fi
 
 # Model name
 printf "${cyan}◆ ${model}${reset}"
