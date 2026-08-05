@@ -3,7 +3,7 @@
 A compact, color-coded status line for [Claude Code](https://docs.anthropic.com/en/docs/claude-code) that shows model, context usage, rate limits, and session duration at a glance.
 
 ```
-◆ Claude Opus 4.6  ====------  40%  |  5h: 23% (↺ 23:00)  |  7d: 5% (↺ Thu 16:00)  |  12m
+◆ Claude Opus 4.6  ====------  40%  |  5h: 23% (↺ 23:00)  |  7d: 5% (↺ Thu 16:00)  |  ⎇ main  |  12m
 ```
 
 ## What it shows
@@ -14,9 +14,10 @@ A compact, color-coded status line for [Claude Code](https://docs.anthropic.com/
 | `====------ 40%` | Context window usage bar (green < 40%, yellow < 70%, red ≥ 70%) |
 | `5h: 23%` | 5-hour rate limit usage + reset time |
 | `7d: 5%` | 7-day rate limit usage + reset time |
+| `⎇ main` | Current git branch of the working directory (magenta), when it's a git repo |
 | `12m` | Session duration (dimmed) |
 
-Sections only appear when the data is available. Rate limits are hidden when not present in the JSON payload.
+Sections only appear when the data is available. Rate limits are hidden when not present in the JSON payload. The git branch is resolved directly with `git` (using `--no-optional-locks` so it never contends with a concurrent git command) — it's not part of the JSON payload.
 
 ## Requirements
 
